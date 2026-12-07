@@ -28,5 +28,3 @@ dist-ssr
 .env.*
 api-key/
 
-# Generated offline audio
-public/audio/

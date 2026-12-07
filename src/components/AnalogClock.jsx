@@ -102,7 +102,21 @@ export default function AnalogClock({
   });
 
   return (
-    <div className="clock-wrapper" style={{ display: 'inline-block', position: 'relative' }}>
+    <div className="clock-wrapper" style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: 10, position: 'relative' }}>
+      {/* Helper text when interactive */}
+      {mode === 'interactive' && (
+        <div style={{
+          fontSize: '0.75rem',
+          color: 'var(--text-secondary)',
+          background: 'rgba(0,0,0,0.6)',
+          padding: '4px 10px',
+          borderRadius: 8,
+          whiteSpace: 'nowrap',
+          pointerEvents: 'none'
+        }}>
+          👈 Drag either hand directly! 👉
+        </div>
+      )}
       <svg
         ref={svgRef}
         viewBox="0 0 200 200"
@@ -215,25 +229,6 @@ export default function AnalogClock({
           </linearGradient>
         </defs>
       </svg>
-
-      {/* Helper text overlay when interactive */}
-      {mode === 'interactive' && (
-        <div style={{
-          position: 'absolute',
-          top: -30,
-          left: '50%',
-          transform: 'translateX(-50%)',
-          fontSize: '0.75rem',
-          color: 'var(--text-secondary)',
-          background: 'rgba(0,0,0,0.6)',
-          padding: '4px 10px',
-          borderRadius: 8,
-          whiteSpace: 'nowrap',
-          pointerEvents: 'none'
-        }}>
-          👈 Drag either hand directly! 👉
-        </div>
-      )}
     </div>
   );
 }

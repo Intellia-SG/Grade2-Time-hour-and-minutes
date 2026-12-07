@@ -14,7 +14,7 @@ const JOURNEY_ITEMS = [
   { icon: '🔍', label: 'Wonder' },
   { icon: '📖', label: 'Story' },
   { icon: '🧪', label: 'Simulate' },
-  { icon: '🎮', label: 'Play' },
+  { icon: '🎮', label: 'Practice' },
   { icon: '📓', label: 'Reflect' },
 ];
 
@@ -52,6 +52,12 @@ export default function App() {
     setPhase('wonder');
     setPlayStats(null);
   }, []);
+
+  const handlePhaseSelect = useCallback((targetPhase) => {
+    if (targetPhase === phase) return;
+    stopNarration();
+    setPhase(targetPhase);
+  }, [phase]);
 
   // Cleanup on unmount
   useEffect(() => {
@@ -91,10 +97,16 @@ export default function App() {
               const isCompleted = phaseIndex > stepPhaseIndex;
               return (
                 <div key={i} className="journey-step-wrapper" style={{ display: 'flex', alignItems: 'center' }}>
-                  <div className={`journey-step ${isActive ? 'active' : ''} ${isCompleted ? 'completed' : ''}`}>
+                  <button
+                    type="button"
+                    className={`journey-step ${isActive ? 'active' : ''} ${isCompleted ? 'completed' : ''}`}
+                    onClick={() => handlePhaseSelect(PHASES[stepPhaseIndex])}
+                    title={`Go to ${item.label}`}
+                    aria-current={isActive ? 'step' : undefined}
+                  >
                     <div className="journey-step-dot">{isCompleted ? '✓' : item.icon}</div>
                     <div className="journey-step-label"><strong>{item.label}</strong></div>
-                  </div>
+                  </button>
                   {i < JOURNEY_ITEMS.length - 1 && (
                     <div className={`journey-connector ${phaseIndex > stepPhaseIndex ? 'filled' : ''}`} />
                   )}
